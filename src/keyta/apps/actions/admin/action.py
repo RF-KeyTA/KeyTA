@@ -1,7 +1,8 @@
+from django import forms
 from django.conf import settings
 from django.contrib import admin
 from django.forms import ModelMultipleChoiceField
-from django.http import HttpResponseRedirect, HttpRequest
+from django.http import HttpResponseRedirect, HttpRequest, HttpResponse
 from django.urls import reverse
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
@@ -181,6 +182,24 @@ class ActionQuickAddAdmin(ActionAdminMixin, BaseQuickAddAdmin):
             queryset = queryset.filter(windows__in=[request.GET['windows']])
 
         return queryset
+
+    def change_view(self, request, object_id, form_url="", extra_context=None):
+        query_params = url_query_parameters(request.GET.dict())
+        redirect_url = ActionQuickChange.objects.get(id=object_id).get_admin_url() + '?' + query_params
+
+        return HttpResponse("""
+            <script type="text/javascript">
+                window.location.href = "%s";
+            </script>
+        """ % redirect_url)
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+
+        if db_field.name == 'systems':
+            field.widget = forms.MultipleHiddenInput()
+
+        return field
 
 
 @admin.register(ActionQuickChange)
