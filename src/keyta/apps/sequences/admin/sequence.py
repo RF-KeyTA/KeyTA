@@ -335,7 +335,7 @@ class SequenceQuickAddAdmin(WindowKeywordAdminMixin, BaseQuickAddAdmin):
     form = QuickAddSequenceForm
 
     def change_view(self, request, object_id, form_url="", extra_context=None):
-            query_params = url_query_parameters(request.GET.dict() | {'ref': request.path})
+            query_params = url_query_parameters(request.GET.dict())
             redirect_url = SequenceQuickChange.objects.get(id=object_id).get_admin_url() + '?' + query_params
             
             return HttpResponse("""
