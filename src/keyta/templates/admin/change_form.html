@@ -234,10 +234,17 @@
                                     const keyword_pk = keyword_quick_add_pk.groups.pk
                                     const keyword_name = django.jQuery('#related-modal-iframe').contents().find('#card-title').text().trim()
                                     const to_keyword_select_id = sessionStorage.getItem('add-related-select-id')
-                                    if (to_keyword_select_id) {
+                                    if (location.pathname.indexOf('action') >= 0 && to_keyword_select_id) {
                                         const to_keyword_select = django.jQuery('#' + to_keyword_select_id)
                                         let option = new Option(keyword_name, keyword_pk, true, true)
                                         to_keyword_select.append(option).trigger('change')
+                                        sessionStorage.clear()
+                                    }
+                                    const teststep_to_keyword_select_id = sessionStorage.getItem('teststep-add-related-select-id')
+                                    if (location.pathname.indexOf('sequence') >= 0 && teststep_to_keyword_select_id) {
+                                        const teststep_to_keyword_select = django.jQuery('#' + teststep_to_keyword_select_id)
+                                        let option = new Option(keyword_name, keyword_pk, true, true)
+                                        teststep_to_keyword_select.append(option).trigger('change')
                                         sessionStorage.clear()
                                     }
                                 }

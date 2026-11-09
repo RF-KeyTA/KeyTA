@@ -53,7 +53,7 @@
             const to_keyword_add = django.jQuery('a.add-related', form)
             if (to_keyword_add.length === 1) {
                 const to_keyword_select_id = to_keyword_add.attr('id').replace('add_', '')
-                sessionStorage.setItem('add-related-select-id', to_keyword_select_id)
+                sessionStorage.setItem('teststep-add-related-select-id', to_keyword_select_id)
             }
             const to_keyword_select = django.jQuery('select[name$="-to_keyword"]', form)
             const window_select = django.jQuery('select[name$="-window"]', form)
