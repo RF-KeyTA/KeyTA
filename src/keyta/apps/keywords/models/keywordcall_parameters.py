@@ -34,6 +34,7 @@ class KeywordCallParameter(CloneMixin, AbstractBaseModel):
         'keywords.KeywordCallParameterSource',
         on_delete=models.SET_NULL,
         null=True,
+        blank=True,
         default=None,
         related_name='kw_call_parameters'
     )
