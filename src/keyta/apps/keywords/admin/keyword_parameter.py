@@ -13,3 +13,6 @@ class KeywordParameterAdmin(BaseAdmin):
             .filter(keyword_call__from_keyword=parameter.keyword, value_ref__kw_param=parameter)
             .distinct()
         )
+
+    def has_change_permission(self, request, obj=None) -> bool:
+        return False
